@@ -1,7 +1,12 @@
-import { type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
+  // Public ALAGA landing pages (parcel insert QR codes): no login, no session.
+  const path = request.nextUrl.pathname;
+  if (path === "/alaga" || path.startsWith("/alaga/")) {
+    return NextResponse.next();
+  }
   return await updateSession(request);
 }
 
