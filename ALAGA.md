@@ -37,9 +37,19 @@ Everything is in [`src/lib/alaga/config.ts`](./src/lib/alaga/config.ts):
    - Usage limits → **Usage limit per user: 1**.
    - WooCommerce has no built-in "maximum discount" for percentage coupons, so the ₱200 cap needs a coupon plugin, or change the wording in `WELCOME`.
 2. **Add the marketplace prices** to `PRODUCTS` in the config.
-3. **Choose the address on the card.** The QR should point to an address you own, for example:
-   - `alaga.minoxiplus.com` → add it as a domain in the Vercel project and a CNAME record at your DNS (Cloudflare); or
-   - `minoxiplus.com/alaga/shopee` → a redirect on the WordPress site (e.g. the Redirection plugin) to this app's `/alaga/shopee`.
+3. **Connect the card address `alaga.minoxiplus.com`.** The app already serves short links there:
+
+   | QR link | Shows |
+   |---|---|
+   | `alaga.minoxiplus.com/shopee` | Shopee page |
+   | `alaga.minoxiplus.com/lazada` | Lazada page |
+   | `alaga.minoxiplus.com/tiktok` | TikTok Shop page |
+   | `alaga.minoxiplus.com` | Generic page |
+
+   On this address every other path shows the generic ALAGA page, so the Ops Hub can never be reached from it. To switch it on:
+   - **Vercel:** project **hlo-ops** → **Settings → Domains** → add `alaga.minoxiplus.com`.
+   - **Cloudflare** (DNS for minoxiplus.com): add a **CNAME** record, name `alaga`, target `cname.vercel-dns.com`, proxy status **DNS only** (grey cloud).
+   - To use a different address, set `ALAGA_HOSTS` in Vercel (comma-separated) and add that domain the same way.
 4. Place a test order through each QR link and check the **Order attribution** box on the order.
 
 ## Later (needs the WordPress plugin in `teamminoxiplus-maker/minoxiplus-alaga`)
