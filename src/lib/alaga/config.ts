@@ -18,11 +18,13 @@ export const PLATFORMS: Record<Platform, { label: string }> = {
 };
 
 // Wrap words in *asterisks* to show them in gold.
+// Every page names all three marketplaces, so one card design works for any parcel.
+const HEADLINE_ALL = "Galing ka sa Shopee, Lazada o TikTok Shop parcel mo? *MAS MURA DITO!*";
 export const HEADLINES: Record<Source, string> = {
-  shopee: "Galing ka sa Shopee parcel mo? *MAS MURA DITO!*",
-  lazada: "Galing ka sa Lazada parcel mo? *MAS MURA DITO!*",
-  tiktok: "Galing ka sa TikTok Shop parcel mo? *MAS MURA DITO!*",
-  alaga: "Salamat sa order mo! *MAS MURA DITO* sa minoxiplus.com",
+  shopee: HEADLINE_ALL,
+  lazada: HEADLINE_ALL,
+  tiktok: HEADLINE_ALL,
+  alaga: HEADLINE_ALL,
 };
 
 export const SUBHEAD =

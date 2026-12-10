@@ -122,8 +122,9 @@ export async function AlagaLanding({ source, card }: { source: Source; card: str
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(31,69,168,0.55),transparent_55%),radial-gradient(circle_at_10%_100%,rgba(217,180,90,0.18),transparent_45%)]"
         />
         <div className="relative mx-auto w-full max-w-5xl">
-          <a href={shopLink("/", source, card)} className="inline-block font-playfair text-xl font-black tracking-wide text-mxa-ivory">
-            MINOXI<span className="text-mxa-gold">PLUS</span>
+          <a href={shopLink("/", source, card)} className="inline-block" aria-label="Minoxiplus home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/alaga/minoxiplus-logo.webp" alt="Minoxiplus" width={900} height={279} className="h-12 w-auto md:h-16" />
           </a>
           <p className="mt-8 text-xs font-bold uppercase tracking-[0.18em] text-mxa-gold-light">
             ALAGA by MINOXIPLUS
