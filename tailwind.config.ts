@@ -45,18 +45,6 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
         honey: "hsl(var(--honey))",
-        // MINOXIPLUS brand (ALAGA pages)
-        mxa: {
-          navy: "#0A1A3A",
-          blue: "#1F45A8",
-          gold: "#D9B45A",
-          "gold-light": "#F3DFA0",
-          ivory: "#FBF6EE",
-        },
-      },
-      fontFamily: {
-        playfair: ['"Playfair Display"', "Georgia", '"Times New Roman"', "serif"],
-        inter: ["Inter", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", "Arial", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
